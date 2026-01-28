@@ -34,16 +34,16 @@ function toggleTheme() {
     const currentTheme = document.documentElement.getAttribute('data-theme');
     let newTheme = 'light';
     
+    // If current is light, switch to dark
     if (currentTheme === 'light') {
         newTheme = 'dark';
-        document.documentElement.removeAttribute('data-theme'); // Remove to fallback to default (dark) or set explicitly
-        // Since our CSS uses [data-theme="light"] for light and root for dark, removing it is enough if root is dark.
-        // But to be explicit and persistent:
-        document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-        document.documentElement.setAttribute('data-theme', 'light');
+    } 
+    // If current is dark (or null), switch to light
+    else {
+        newTheme = 'light';
     }
     
+    document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
     updateThemeIcon(newTheme);
 }
@@ -52,12 +52,17 @@ function updateThemeIcon(theme) {
     const themeToggleBtn = document.getElementById('theme-toggle');
     if (!themeToggleBtn) return;
     
+    // If Light Mode -> Show Moon (to switch to Dark)
+    // If Dark Mode -> Show Sun (to switch to Light)
     if (theme === 'light') {
         themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
     } else {
         themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
     }
 }
+
+// Expose toggleTheme globally for onclick handlers
+window.toggleTheme = toggleTheme;
 
 // --- 2. Loader ---
 function initLoader() {
