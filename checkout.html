@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Tamiai Shop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Kirim ke: <strong>Indonesia</strong></span>
+            <span>Bantuan</span>
+            <span><a href="about.html">Tentang Kami</a></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <div class="header-icons">
+                    <a href="cart.html" style="color: var(--text-color); text-decoration: none; font-weight: 500;">
+                        <i class="fas fa-chevron-left"></i> Kembali ke Keranjang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-top: 30px; font-weight: 600;">Checkout</h2>
+        
+        <div class="checkout-layout">
+            <!-- Left Column: Forms -->
+            <div class="checkout-left">
+                <!-- Shipping Address -->
+                <div class="checkout-form">
+                    <div class="checkout-section-title">Alamat Pengiriman</div>
+                    <form id="shipping-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nama Penerima</label>
+                                <input type="text" id="fullname" placeholder="Nama lengkap Anda" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nomor Telepon</label>
+                                <input type="tel" id="phone" placeholder="08xxxxxxxxxx" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Alamat Lengkap</label>
+                            <textarea id="address" rows="3" placeholder="Jalan, Nomor Rumah, RT/RW, Kelurahan" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Kota/Kabupaten</label>
+                                <input type="text" id="city" placeholder="Contoh: Jakarta Selatan" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Kode Pos</label>
+                                <input type="text" id="zip" placeholder="Contoh: 12345" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="checkout-form" style="margin-top: 30px;">
+                    <div class="checkout-section-title">Metode Pembayaran</div>
+                    <div class="payment-methods-grid">
+                        <div class="payment-method-card selected" onclick="selectPayment('Transfer Bank')">
+                            <i class="fas fa-university"></i> Transfer Bank
+                        </div>
+                        <div class="payment-method-card" onclick="selectPayment('E-Wallet')">
+                            <i class="fas fa-wallet"></i> E-Wallet
+                        </div>
+                        <div class="payment-method-card" onclick="selectPayment('Kartu Kredit')">
+                            <i class="far fa-credit-card"></i> Kartu Kredit
+                        </div>
+                        <div class="payment-method-card" onclick="selectPayment('COD')">
+                            <i class="fas fa-money-bill-wave"></i> COD (Bayar di Tempat)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Summary -->
+            <div class="checkout-right">
+                <div class="order-summary">
+                    <div class="checkout-section-title">Ringkasan Pesanan</div>
+                    <div id="order-items-list">
+                        <!-- Items will be injected here -->
+                    </div>
+                    
+                    <div style="border-top: 1px solid var(--border-color); margin: 15px 0;"></div>
+                    
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">Rp 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Biaya Pengiriman</span>
+                        <span style="color: var(--primary-color);">Gratis</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Bayar</span>
+                        <span id="summary-total" style="color: var(--primary-color);">Rp 0</span>
+                    </div>
+
+                    <button class="checkout-btn ripple" onclick="placeOrder()">Buat Pesanan</button>
+                    <p style="font-size: 12px; color: #888; text-align: center; margin-top: 15px;">
+                        Dengan membuat pesanan, Anda menyetujui Syarat & Ketentuan Tamiai Shop.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 50px;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let selectedPaymentMethod = 'Transfer Bank';
+        let cartTotal = 0;
+
+        // Initialize
+        window.addEventListener('load', () => {
+            const user = Auth.getUser();
+            if (!user) {
+                alert('Silakan login terlebih dahulu.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Pre-fill user data
+            document.getElementById('fullname').value = user.name || '';
+            document.getElementById('phone').value = user.phone || ''; // Assuming user object might have phone later
+            
+            loadCartSummary();
+        });
+
+        function loadCartSummary() {
+            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const container = document.getElementById('order-items-list');
+            
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            let html = '';
+            cartTotal = 0;
+
+            cart.forEach(item => {
+                const product = DataStore.getProductById(item.productId);
+                if (product) {
+                    const itemTotal = product.price * item.quantity;
+                    cartTotal += itemTotal;
+                    html += `
+                        <div class="mini-product">
+                            <img src="${product.image}" alt="${product.name}">
+                            <div class="mini-product-info">
+                                <div class="mini-product-name">${product.name}</div>
+                                <div class="mini-product-meta">${item.quantity} x Rp ${product.price.toLocaleString('id-ID')}</div>
+                            </div>
+                            <div style="font-weight: 500;">Rp ${itemTotal.toLocaleString('id-ID')}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+            document.getElementById('summary-subtotal').textContent = 'Rp ' + cartTotal.toLocaleString('id-ID');
+            document.getElementById('summary-total').textContent = 'Rp ' + cartTotal.toLocaleString('id-ID');
+        }
+
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-method-card').forEach(el => {
+                el.classList.remove('selected');
+                if (el.textContent.includes(method)) el.classList.add('selected');
+            });
+        }
+
+        function placeOrder() {
+            // Validate Form
+            const fullname = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const zip = document.getElementById('zip').value;
+
+            if (!fullname || !phone || !address || !city || !zip) {
+                alert('Mohon lengkapi alamat pengiriman.');
+                return;
+            }
+
+            const btn = document.querySelector('.checkout-btn');
+            btn.textContent = 'Memproses...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const user = Auth.getUser();
+                const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+                const items = [];
+
+                cart.forEach(item => {
+                    const product = DataStore.getProductById(item.productId);
+                    if (product) {
+                        items.push({
+                            productId: product.id,
+                            name: product.name,
+                            price: product.price,
+                            quantity: item.quantity,
+                            image: product.image
+                        });
+                    }
+                });
+
+                const fullAddress = `${address}, ${city}, ${zip}`;
+
+                const order = {
+                    userId: user.id,
+                    items: items,
+                    total: cartTotal,
+                    status: 'Diproses',
+                    paymentMethod: selectedPaymentMethod,
+                    shippingAddress: fullAddress,
+                    receiverName: fullname,
+                    receiverPhone: phone
+                };
+
+                DataStore.saveOrder(order);
+                localStorage.removeItem('ts_cart');
+
+                alert('Pesanan berhasil dibuat!');
+                window.location.href = 'profile.html#orders';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

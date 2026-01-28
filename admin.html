@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Tamiai Shop</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Tamiai<span>Shop</span> Admin</div>
+        <div class="menu-item active" onclick="showSection('dashboard')">
+            <i class="fas fa-home"></i> Dashboard
+        </div>
+        <div class="menu-item" onclick="showSection('users')">
+            <i class="fas fa-users"></i> Users
+        </div>
+        <div class="menu-item" onclick="showSection('products')">
+            <i class="fas fa-box"></i> Products
+        </div>
+        <div class="menu-item" onclick="showSection('settings')">
+            <i class="fas fa-cog"></i> Settings
+        </div>
+        <div class="menu-item logout-btn" onclick="Auth.logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <div class="admin-header">
+            <h2 id="page-title">Dashboard</h2>
+            <div class="user-info">
+                Logged in as <strong id="admin-name">Admin</strong>
+                <div class="header-icons"></div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-value" id="stat-users">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Products</div>
+                    <div class="stat-value" id="stat-products">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Orders</div>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Revenue</div>
+                    <div class="stat-value">Rp 0</div>
+                </div>
+            </div>
+            <div class="data-table-container">
+                <h3>Recent Activity</h3>
+                <p style="color: #888; padding: 20px 0;">System initialized. Waiting for new orders.</p>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="users" class="section">
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3>User Management</h3>
+                    <!-- <button class="btn-add">Add User</button> -->
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- JS Rendered -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products" class="section">
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3>Product Management</h3>
+                    <button class="btn-add" onclick="openProductModal()">Add Product</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body">
+                        <!-- JS Rendered -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="section">
+            <div class="data-table-container">
+                <h3>System Settings</h3>
+                <div style="padding: 20px 0;">
+                    <p><strong>Site Name:</strong> Tamiai Shop</p>
+                    <p><strong>Version:</strong> 1.0.0</p>
+                    <p><strong>Maintenance Mode:</strong> <span style="color: green;">Off</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Add Product</h3>
+            <form id="product-form" class="modal-form">
+                <input type="hidden" id="prod-id">
+                <input type="text" id="prod-name" placeholder="Product Name" required>
+                <input type="number" id="prod-price" placeholder="Price (Rp)" required>
+                <input type="text" id="prod-category" placeholder="Category" required>
+                <input type="text" id="prod-image" placeholder="Image URL (Unsplash)" required>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Cek login status
+        if (!Auth.isAdmin()) {
+            window.location.href = 'login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const admin = Auth.getUser();
+            if (admin) {
+                document.getElementById('admin-name').textContent = admin.name;
+            }
+            updateStats();
+            // Theme toggle handled by auth.js
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Highlight menu item (approximate matching)
+            const menuItems = document.querySelectorAll('.menu-item');
+            if(sectionId === 'dashboard') menuItems[0].classList.add('active');
+            if(sectionId === 'users') menuItems[1].classList.add('active');
+            if(sectionId === 'products') menuItems[2].classList.add('active');
+            if(sectionId === 'settings') menuItems[3].classList.add('active');
+
+            document.getElementById('page-title').textContent = sectionId.charAt(0).toUpperCase() + sectionId.slice(1);
+            
+            // Refresh data
+            if(sectionId === 'users') renderUsers();
+            if(sectionId === 'products') renderProducts();
+            if(sectionId === 'dashboard') updateStats();
+        }
+
+        // Render Users
+        function renderUsers() {
+            const users = DataStore.getUsers();
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = '';
+            
+            users.forEach(user => {
+                const joinedDate = new Date(user.joinedAt).toLocaleDateString('id-ID');
+                const html = `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td><span style="padding: 2px 8px; background: ${user.role === 'admin' ? '#e8f5e9' : '#eee'}; color: ${user.role === 'admin' ? '#2e7d32' : '#666'}; border-radius: 10px; font-size: 12px;">${user.role}</span></td>
+                        <td>${joinedDate}</td>
+                        <td>
+                            <button class="action-btn btn-edit" onclick="alert('Edit user functionality coming soon')"><i class="fas fa-edit"></i></button>
+                            ${user.role !== 'admin' ? `<button class="action-btn btn-delete" onclick="deleteUser('${user.id}')"><i class="fas fa-trash"></i></button>` : ''}
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += html;
+            });
+        }
+
+        // Render Products
+        function renderProducts() {
+            const products = DataStore.getProducts();
+            const tbody = document.getElementById('products-table-body');
+            tbody.innerHTML = '';
+            
+            products.forEach(product => {
+                const html = `
+                    <tr>
+                        <td><img src="${product.image}" alt="${product.name}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"></td>
+                        <td>${product.name}</td>
+                        <td>Rp ${product.price.toLocaleString('id-ID')}</td>
+                        <td>${product.category}</td>
+                        <td>
+                            <button class="action-btn btn-edit" onclick="editProduct('${product.id}')"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn btn-delete" onclick="deleteProduct('${product.id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += html;
+            });
+        }
+
+        // Update Stats
+        function updateStats() {
+            const users = DataStore.getUsers();
+            const products = DataStore.getProducts();
+            const orders = DataStore.getOrders ? DataStore.getOrders() : [];
+
+            const usersEl = document.getElementById('stat-users');
+            const productsEl = document.getElementById('stat-products');
+            const ordersEl = document.querySelector('.stat-card:nth-child(3) .stat-value');
+            const revenueEl = document.querySelector('.stat-card:nth-child(4) .stat-value');
+
+            if (usersEl) usersEl.textContent = users.length;
+            if (productsEl) productsEl.textContent = products.length;
+
+            const ordersCount = orders.length;
+            let revenue = 0;
+            if (ordersCount > 0) {
+                revenue = orders.reduce((acc, order) => acc + (order.total || 0), 0);
+            }
+
+            if (ordersEl) ordersEl.textContent = ordersCount;
+            if (revenueEl) revenueEl.textContent = 'Rp ' + revenue.toLocaleString('id-ID');
+        }
+
+        // Delete Actions
+        function deleteUser(id) {
+            if(confirm('Are you sure you want to delete this user?')) {
+                DataStore.deleteUser(id);
+                renderUsers();
+                updateStats();
+            }
+        }
+
+        function deleteProduct(id) {
+            if(confirm('Are you sure you want to delete this product?')) {
+                DataStore.deleteProduct(id);
+                renderProducts();
+                updateStats();
+            }
+        }
+
+        // Modal Functions
+        const modal = document.getElementById('product-modal');
+        const form = document.getElementById('product-form');
+
+        function openProductModal(productId = null) {
+            modal.classList.add('active');
+            if (productId) {
+                const product = DataStore.getProductById(productId);
+                document.getElementById('modal-title').textContent = 'Edit Product';
+                document.getElementById('prod-id').value = product.id;
+                document.getElementById('prod-name').value = product.name;
+                document.getElementById('prod-price').value = product.price;
+                document.getElementById('prod-category').value = product.category;
+                document.getElementById('prod-image').value = product.image;
+            } else {
+                document.getElementById('modal-title').textContent = 'Add Product';
+                form.reset();
+                document.getElementById('prod-id').value = '';
+            }
+        }
+
+        function closeProductModal() {
+            modal.classList.remove('active');
+        }
+        
+        function editProduct(id) {
+            openProductModal(id);
+        }
+
+        // Form Submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const product = {
+                id: document.getElementById('prod-id').value || null,
+                name: document.getElementById('prod-name').value,
+                price: parseInt(document.getElementById('prod-price').value),
+                category: document.getElementById('prod-category').value,
+                image: document.getElementById('prod-image').value,
+                stock: 100, // Default
+                description: 'Fresh vegetable from Tamiai Shop.'
+            };
+            
+            DataStore.saveProduct(product);
+            closeProductModal();
+            renderProducts();
+            updateStats();
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeProductModal();
+            }
+        }
+
+        // Initial Load
+        showSection('dashboard');
+    </script>
+</body>
+</html>

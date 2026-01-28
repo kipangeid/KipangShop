@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamiai Shop - Sayuran Segar & Sehat</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <meta name="description" content="Tamiai Shop adalah toko sayuran online dengan pengiriman segar langsung dari petani ke rumah Anda. Belanja sayuran daun, umbi, buah sayur, dan bumbu dapur dengan mudah.">
+    <meta name="keywords" content="sayuran segar, belanja sayur online, Tamiai Shop, bumbu dapur, buah sayur">
+    <meta property="og:title" content="Tamiai Shop - Sayuran Segar & Sehat">
+    <meta property="og:description" content="Belanja sayuran segar langsung dari petani dengan pengiriman cepat dan kualitas terjamin.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tamiaishop.com/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/home.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+            window.__SUPABASE = window.__SUPABASE || {
+                url: 'https://xdombvazcmqhenfyplsl.supabase.co',
+                key: 'sb_publishable_ukL512CDq5I03gzyZf10vg_dXNb0D7N'
+            };
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="preloader">
+        <span class="loader"></span>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Kirim ke: <strong>Indonesia</strong></span>
+            <span>Bantuan</span>
+            <span><a href="about.html">Tentang Kami</a></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
+                    <button class="ripple"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;"><i class="fas fa-sun"></i></div>
+                    <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
+                    <div class="icon-item"><i class="far fa-heart"></i></div>
+                    <a href="cart.html" class="icon-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li onclick="window.location.href='category.html'" style="color: var(--primary-color);">Produk Baru</li>
+                    <li onclick="window.location.href='category.html?category=Sayuran Daun'">Sayuran Daun</li>
+                    <li onclick="window.location.href='category.html?category=Umbi-umbian'">Umbi-umbian</li>
+                    <li onclick="window.location.href='category.html?category=Buah Sayur'">Buah Sayur</li>
+                    <li onclick="window.location.href='category.html?category=Bumbu Dapur'">Bumbu Dapur</li>
+                    <li onclick="window.location.href='blog.html'">Blog & Resep</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-banner ripple" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');">
+                <div class="hero-overlay">
+                    <h2>Sayuran Segar <br>Langsung dari Petani</h2>
+                    <p>Nikmati kesegaran alam di setiap gigitan. Diskon hingga 30%.</p>
+                    <button class="ripple" onclick="window.location.href='category.html'">Belanja Sekarang</button>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="side-banner ripple" onclick="window.location.href='category.html'" style="background-image: url('https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <h3>Sayuran Organik</h3>
+                </div>
+                <div class="side-banner ripple" onclick="window.location.href='category.html'" style="background-image: url('https://images.unsplash.com/photo-1615484477778-ca3b77940c25?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <h3>Paket Masak</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="section-title fade-in-up">
+            <h3>Kategori Populer</h3>
+        </div>
+        <div class="categories-grid fade-in-up">
+            <div class="category-item" onclick="window.location.href='category.html?category=Sayuran Daun'">
+                <div class="cat-img"><img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Sayuran Daun" loading="lazy"></div>
+                <span>Sayuran Daun</span>
+            </div>
+            <div class="category-item" onclick="window.location.href='category.html?category=Umbi-umbian'">
+                <div class="cat-img"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Umbi-umbian" loading="lazy"></div>
+                <span>Umbi-umbian</span>
+            </div>
+            <div class="category-item" onclick="window.location.href='category.html?category=Buah Sayur'">
+                <div class="cat-img"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Buah Sayur" loading="lazy"></div>
+                <span>Buah Sayur</span>
+            </div>
+            <div class="category-item" onclick="window.location.href='category.html?category=Bumbu Dapur'">
+                <div class="cat-img"><img src="https://images.unsplash.com/photo-1628102491629-778571d893a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Bumbu"></div>
+                <span>Bumbu Dapur</span>
+            </div>
+            <div class="category-item" onclick="window.location.href='category.html?category=Organik'">
+                <div class="cat-img"><img src="https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Organik"></div>
+                <span>Organik</span>
+            </div>
+            <div class="category-item" onclick="window.location.href='category.html?category=Paket Hemat'">
+                <div class="cat-img"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Paket Hemat"></div>
+                <span>Paket Hemat</span>
+            </div>
+        </div>
+
+        <!-- Flash Deals -->
+        <div class="section-title fade-in-up">
+            <div class="title-left">
+                <h3>Promo Hari Ini</h3>
+                <div class="timer urgent" id="flash-timer">
+                    <span id="hours">02</span>:<span id="minutes">14</span>:<span id="seconds">45</span>
+                </div>
+            </div>
+            <a href="category.html" class="view-all">Lihat Semua <i class="fas fa-chevron-right"></i></a>
+        </div>
+
+        <div class="product-grid fade-in-up" id="featured-products">
+            <!-- Products will be loaded via JS -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-in-up">
+                    <h4>Tentang Kami</h4>
+                    <ul>
+                        <li><a href="about.html">Kisah Tamiai Shop</a></li>
+                        <li><a href="blog.html">Blog & Artikel</a></li>
+                        <li>Karir</li>
+                        <li>Hubungi Kami</li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in-up">
+                    <h4>Layanan Pelanggan</h4>
+                    <ul>
+                        <li>Info Pengiriman</li>
+                        <li>Kebijakan Pengembalian</li>
+                        <li>Cara Pemesanan</li>
+                        <li>FAQ</li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in-up">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Syarat & Ketentuan</a></li>
+                        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in-up">
+                    <h4>Langganan Berita</h4>
+                    <p style="margin-bottom: 10px; color: #bbb; font-size: 14px;">Dapatkan info promo dan tips sehat.</p>
+                    <div class="subscribe">
+                        <input type="email" placeholder="Email Anda">
+                        <button class="ripple">Daftar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Tamiai Shop. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // --- 1. Loader Animation ---
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+            setTimeout(initObserver, 100);
+            loadFeaturedProducts();
+            updateCartCount();
+        });
+
+        // --- 2. Load Products ---
+        function loadFeaturedProducts() {
+            const products = DataStore.getProducts().slice(0, 5); // Get first 5 products
+            const container = document.getElementById('featured-products');
+            container.innerHTML = '';
+
+            products.forEach(product => {
+                const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                const html = `
+                    <div class="product-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                        <div class="product-img">
+                            <span class="discount-badge">-${discount}%</span>
+                            <img src="${product.image}" alt="${product.name}" loading="lazy">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="far fa-heart"></i></button>
+                                <button class="action-btn" onclick="addToCart('${product.id}', event)"><i class="fas fa-shopping-bag"></i></button>
+                                <button class="action-btn"><i class="far fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="price">Rp ${product.price.toLocaleString('id-ID')} <span class="old-price">Rp ${product.oldPrice.toLocaleString('id-ID')}</span></div>
+                            <div class="product-name">${product.name}</div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        function addToCart(productId, event) {
+            event.stopPropagation();
+            // Implement simple cart add logic here or redirect
+            let cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const existing = cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ productId: productId, quantity: 1 });
+            }
+            localStorage.setItem('ts_cart', JSON.stringify(cart));
+            updateCartCount(); // From main.js
+            alert('Produk ditambahkan ke keranjang!');
+        }
+
+        // --- 2. Timer Logic ---
+        function startTimer(duration, displayHours, displayMinutes, displaySeconds) {
+            let timer = duration, hours, minutes, seconds;
+            setInterval(function () {
+                hours = parseInt(timer / 3600, 10);
+                minutes = parseInt((timer % 3600) / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                if (displayHours) displayHours.textContent = hours;
+                if (displayMinutes) displayMinutes.textContent = minutes;
+                if (displaySeconds) displaySeconds.textContent = seconds;
+
+                if (--timer < 0) {
+                    timer = duration;
+                }
+            }, 1000);
+        }
+
+        const twoHours = 60 * 60 * 2 + 14 * 60 + 45;
+        startTimer(twoHours, document.querySelector('#hours'), document.querySelector('#minutes'), document.querySelector('#seconds'));
+    </script>
+</body>
+</html>

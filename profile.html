@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Tamiai Shop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <meta name="description" content="Kelola profil, alamat pengiriman, dan pantau status pesanan sayuran segar Anda di Tamiai Shop.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Kirim ke: <strong>Indonesia</strong></span>
+            <span>Bantuan</span>
+            <span><a href="about.html">Tentang Kami</a></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
+                    <button class="ripple"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;"><i class="fas fa-sun"></i></div>
+                    <a href="cart.html" class="icon-item"><i class="fas fa-shopping-bag"></i></a>
+                    <div class="icon-item" onclick="Auth.logout()" title="Keluar"><i class="fas fa-sign-out-alt"></i></div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li onclick="window.location.href='category.html'">Produk Baru</li>
+                    <li onclick="window.location.href='category.html'">Sayuran Daun</li>
+                    <li onclick="window.location.href='category.html'">Umbi-umbian</li>
+                    <li onclick="window.location.href='category.html'">Buah Sayur</li>
+                    <li onclick="window.location.href='category.html'">Bumbu Dapur</li>
+                    <li onclick="window.location.href='blog.html'">Blog & Resep</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="profile-layout">
+            <aside class="profile-sidebar">
+                <div class="user-card">
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                    <h3 id="sidebar-name">Nama Pengguna</h3>
+                    <p id="sidebar-email" style="font-size: 12px; color: #888;">user@example.com</p>
+                </div>
+                <nav>
+                    <div class="menu-link active" onclick="switchSection('info', this)"><i class="fas fa-user-circle"></i> Info Akun</div>
+                    <div class="menu-link" onclick="switchSection('orders', this)"><i class="fas fa-shopping-bag"></i> Pesanan Saya</div>
+                    <div class="menu-link" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> Keluar</div>
+                </nav>
+            </aside>
+
+            <main class="profile-content">
+                <!-- Info Section -->
+                <div id="info" class="section active">
+                    <h2>Informasi Akun</h2>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" id="p-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Alamat Email</label>
+                            <input type="email" id="p-email" disabled style="background: #f9f9f9; cursor: not-allowed;">
+                        </div>
+                        <div class="form-group">
+                            <label>Kata Sandi Baru (kosongkan jika tidak ingin mengubah)</label>
+                            <input type="password" id="p-password">
+                        </div>
+                        <button type="submit" class="btn-save ripple">Simpan Perubahan</button>
+                    </form>
+                </div>
+
+                <!-- Orders Section -->
+                <div id="orders" class="section">
+                    <h2>Riwayat Pesanan</h2>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Pesanan</th>
+                                    <th>Tanggal</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-8291</td>
+                                    <td>25 Jan 2026</td>
+                                    <td>Rp 45.000</td>
+                                    <td><span class="status processing">Diproses</span></td>
+                                    <td><a href="#" style="color: var(--primary-color);">Lihat</a></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-7721</td>
+                                    <td>20 Jan 2026</td>
+                                    <td>Rp 120.000</td>
+                                    <td><span class="status shipped">Dikirim</span></td>
+                                    <td><a href="#" style="color: var(--primary-color);">Lihat</a></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-6652</td>
+                                    <td>15 Jan 2026</td>
+                                    <td>Rp 85.000</td>
+                                    <td><span class="status delivered">Selesai</span></td>
+                                    <td><a href="#" style="color: var(--primary-color);">Lihat</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Tentang Tamiai Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Tentang Kami</a></li>
+                        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+                        <li><a href="terms.html">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Layanan Pelanggan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pembelian</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> hello@tamiaishop.com</li>
+                        <li><i class="fas fa-phone"></i> +62 812 3456 7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Detail Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detail Pesanan <span id="modal-order-id"></span></h3>
+                <span class="close-modal" onclick="closeOrderModal()">&times;</span>
+            </div>
+            <div class="order-info">
+                <p><strong>Tanggal:</strong> <span id="modal-date"></span></p>
+                <p><strong>Status:</strong> <span id="modal-status"></span></p>
+                <p><strong>Pembayaran:</strong> <span id="modal-payment"></span></p>
+            </div>
+            <div class="order-items" id="modal-items">
+                <!-- Items injected here -->
+            </div>
+            <div class="order-total">
+                <span>Total Pesanan</span>
+                <span id="modal-total" style="color: var(--primary-color); font-weight: bold;"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check Auth
+        const user = Auth.getUser();
+        
+        if (!user) {
+            window.location.href = 'login.html';
+        } else {
+            // Populate User Info
+            document.getElementById('sidebar-name').textContent = user.name;
+            document.getElementById('sidebar-email').textContent = user.email;
+            document.getElementById('p-name').value = user.name;
+            document.getElementById('p-email').value = user.email;
+            
+            // Render Orders
+            renderOrders(user.id);
+
+            // Check hash for direct navigation
+            if (window.location.hash === '#orders') {
+                const ordersLink = document.querySelector('.menu-link[onclick*="orders"]');
+                if (ordersLink) switchSection('orders', ordersLink);
+            }
+        }
+
+        // Switch Section
+        function switchSection(sectionId, element) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update menu active state
+            document.querySelectorAll('.menu-link').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Render Orders
+        function renderOrders(userId) {
+            const orders = DataStore.getOrdersByUserId(userId);
+            const tbody = document.querySelector('#orders tbody');
+            
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada pesanan.</td></tr>';
+                return;
+            }
+
+            let html = '';
+            orders.forEach(order => {
+                const date = new Date(order.date).toLocaleDateString('id-ID', {
+                    year: 'numeric', month: 'short', day: 'numeric'
+                });
+                
+                let statusClass = 'processing';
+                if (order.status === 'Dikirim') statusClass = 'shipped';
+                if (order.status === 'Selesai') statusClass = 'delivered';
+
+                html += `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${date}</td>
+                        <td>Rp ${order.total.toLocaleString('id-ID')}</td>
+                        <td><span class="status ${statusClass}">${order.status}</span></td>
+                        <td><a href="javascript:void(0)" onclick="viewOrder('${order.id}')" style="color: var(--primary-color);">Lihat</a></td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // View Order Detail
+        function viewOrder(orderId) {
+            const orders = DataStore.getOrders();
+            const order = orders.find(o => o.id === orderId);
+            
+            if (!order) return;
+            
+            document.getElementById('modal-order-id').textContent = order.id;
+            document.getElementById('modal-date').textContent = new Date(order.date).toLocaleDateString('id-ID');
+            document.getElementById('modal-status').textContent = order.status;
+            document.getElementById('modal-payment').textContent = order.paymentMethod || 'Transfer Bank';
+            document.getElementById('modal-total').textContent = 'Rp ' + order.total.toLocaleString('id-ID');
+            
+            const itemsContainer = document.getElementById('modal-items');
+            let itemsHtml = '';
+            
+            order.items.forEach(item => {
+                itemsHtml += `
+                    <div class="order-item-row">
+                        <div class="order-item-img">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="order-item-detail">
+                            <div class="order-item-name">${item.name}</div>
+                            <div class="order-item-meta">${item.quantity} x Rp ${item.price.toLocaleString('id-ID')}</div>
+                        </div>
+                        <div class="order-item-total">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</div>
+                    </div>
+                `;
+            });
+            
+            itemsContainer.innerHTML = itemsHtml;
+            document.getElementById('order-modal').style.display = 'block';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('order-modal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Handle Form Submit
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('p-name').value;
+            const password = document.getElementById('p-password').value;
+            
+            const updatedUser = {
+                id: user.id,
+                name: name,
+                email: user.email,
+                role: user.role,
+                joinedAt: user.joinedAt
+            };
+            
+            if (password) {
+                updatedUser.password = password;
+            } else {
+                updatedUser.password = user.password;
+            }
+
+            DataStore.saveUser(updatedUser);
+            // Update Session
+            localStorage.setItem(Auth.SESSION_KEY, JSON.stringify({
+                ...updatedUser,
+                password: undefined // Don't store password in session
+            }));
+            
+            alert('Profil berhasil diperbarui!');
+            location.reload();
+        });
+    </script>
+</body>
+</html>

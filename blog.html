@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Resep - Tamiai Shop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <meta name="description" content="Kumpulan resep masakan sehat dan tips mengolah sayuran segar dari Tamiai Shop.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/blog.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Kirim ke: <strong>Indonesia</strong></span>
+            <span>Bantuan</span>
+            <span><a href="about.html">Tentang Kami</a></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
+                    <button class="ripple"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <div class="icon-item" id="theme-toggle"><i class="fas fa-sun"></i></div>
+                    <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
+                    <div class="icon-item"><i class="far fa-heart"></i></div>
+                    <a href="cart.html" class="icon-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li onclick="window.location.href='category.html'" style="color: var(--primary-color);">Produk Baru</li>
+                    <li onclick="window.location.href='category.html?category=Sayuran Daun'">Sayuran Daun</li>
+                    <li onclick="window.location.href='category.html?category=Umbi-umbian'">Umbi-umbian</li>
+                    <li onclick="window.location.href='category.html?category=Buah Sayur'">Buah Sayur</li>
+                    <li onclick="window.location.href='category.html?category=Bumbu Dapur'">Bumbu Dapur</li>
+                    <li onclick="window.location.href='blog.html'">Blog & Resep</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Blog Header -->
+    <div class="blog-header">
+        <div class="container">
+            <h1>Blog & Resep</h1>
+            <p>Tips kesehatan, cara menyimpan sayuran, dan inspirasi masakan</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <div class="blog-filter">
+            <button class="filter-btn active" onclick="filterBlogs('all', this)">Semua</button>
+            <button class="filter-btn" onclick="filterBlogs('Kesehatan', this)">Kesehatan</button>
+            <button class="filter-btn" onclick="filterBlogs('Resep', this)">Resep</button>
+            <button class="filter-btn" onclick="filterBlogs('Tips', this)">Tips</button>
+        </div>
+
+        <div class="blog-grid" id="blog-container">
+            <!-- Blog items will be loaded here -->
+        </div>
+
+    </div>
+
+    <!-- Blog Detail Modal -->
+    <div id="blogModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <div class="modal-body">
+                <h2 id="modalTitle" style="margin-bottom: 10px; font-size: 2rem;"></h2>
+                <div class="modal-meta" id="modalMeta"></div>
+                <div id="modalContent" style="line-height: 1.8; color: #444;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Tentang Tamiai Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Tentang Kami</a></li>
+                        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+                        <li><a href="terms.html">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Layanan Pelanggan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pembelian</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> hello@tamiaishop.com</li>
+                        <li><i class="fas fa-phone"></i> +62 812 3456 7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tamiai Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>    <script>
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        updateCartCount();
+
+        // Blog Functionality
+        let allBlogs = [];
+
+        function initBlogs() {
+            // Get blogs from DataStore (which fetches from localStorage or uses default)
+            allBlogs = DataStore.getBlogs();
+            renderBlogs(allBlogs);
+        }
+
+        function renderBlogs(blogs) {
+            const container = document.getElementById('blog-container');
+            container.innerHTML = '';
+            
+            if(blogs.length === 0) {
+                container.innerHTML = '<p style="text-align:center; grid-column: 1/-1;">Belum ada artikel.</p>';
+                return;
+            }
+
+            blogs.forEach(blog => {
+                const date = new Date(blog.date).toLocaleDateString('id-ID', {
+                    year: 'numeric', month: 'long', day: 'numeric'
+                });
+
+                const html = `
+                    <div class="blog-card" onclick="openBlogModal('${blog.id}')">
+                        <div class="blog-img">
+                            <img src="${blog.image}" alt="${blog.title}" loading="lazy">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar-alt"></i> ${date}</span>
+                                <span><i class="far fa-folder"></i> ${blog.category}</span>
+                            </div>
+                            <h3 class="blog-title">${blog.title}</h3>
+                            <p class="blog-excerpt">${blog.excerpt}</p>
+                            <span class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        function filterBlogs(category, btn) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Filter logic
+            if (category === 'all') {
+                renderBlogs(allBlogs);
+            } else {
+                const filtered = allBlogs.filter(b => b.category === category);
+                renderBlogs(filtered);
+            }
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('blogModal');
+        const closeBtn = document.querySelector('.close-modal');
+
+        function openBlogModal(id) {
+            const blog = DataStore.getBlogById(id);
+            if (!blog) return;
+
+            document.getElementById('modalImg').src = blog.image;
+            document.getElementById('modalTitle').textContent = blog.title;
+            
+            const date = new Date(blog.date).toLocaleDateString('id-ID', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+            document.getElementById('modalMeta').innerHTML = `
+                <i class="far fa-user"></i> ${blog.author} &nbsp;|&nbsp; 
+                <i class="far fa-calendar-alt"></i> ${date} &nbsp;|&nbsp; 
+                <i class="far fa-folder"></i> ${blog.category}
+            `;
+            
+            document.getElementById('modalContent').textContent = blog.content;
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Initialize
+        initBlogs();
+    </script>
+</body>
+</html>

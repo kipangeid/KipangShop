@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Tamiai Shop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <meta name="description" content="Keranjang belanja Anda di Tamiai Shop. Periksa kembali pesanan sayuran segar Anda sebelum checkout.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Kirim ke: <strong>Indonesia</strong></span>
+            <span>Bantuan</span>
+            <span><a href="about.html">Tentang Kami</a></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
+                    <button class="ripple"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;"><i class="fas fa-sun"></i></div>
+                    <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
+                    <div class="icon-item"><i class="far fa-heart"></i></div>
+                    <a href="cart.html" class="icon-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li onclick="window.location.href='category.html'" style="color: var(--primary-color);">Produk Baru</li>
+                    <li onclick="window.location.href='category.html?category=Sayuran Daun'">Sayuran Daun</li>
+                    <li onclick="window.location.href='category.html?category=Umbi-umbian'">Umbi-umbian</li>
+                    <li onclick="window.location.href='category.html?category=Buah Sayur'">Buah Sayur</li>
+                    <li onclick="window.location.href='category.html?category=Bumbu Dapur'">Bumbu Dapur</li>
+                    <li onclick="window.location.href='blog.html'">Blog & Resep</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-top: 30px; font-weight: 600;">Keranjang Belanja <span id="cart-total-count" style="font-size: 0.8em; color: #888; font-weight: 400;">(0 item)</span></h2>
+        
+        <div class="cart-layout" id="cart-content">
+            <!-- Cart Items -->
+            <div class="cart-items" id="cart-list">
+                <!-- Items will be injected here -->
+            </div>
+
+            <!-- Summary -->
+            <div class="cart-summary">
+                <div class="summary-title">Ringkasan Belanja</div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Diskon</span>
+                    <span style="color: var(--primary-color);">-Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Pengiriman</span>
+                    <span>Gratis</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="total" style="color: var(--primary-color);">Rp 0</span>
+                </div>
+                
+                <button class="checkout-btn ripple" onclick="checkout()">Checkout Sekarang</button>
+                
+                <div class="payment-methods">
+                    <p>Metode Pembayaran Aman</p>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="empty-cart-msg" class="empty-cart" style="display: none;">
+            <i class="fas fa-shopping-basket"></i>
+            <h3>Keranjang belanja Anda kosong</h3>
+            <p>Yuk, isi dengan sayuran segar! <a href="category.html">Belanja Sekarang</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Tentang Tamiai Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Tentang Kami</a></li>
+                        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+                        <li><a href="terms.html">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Layanan Pelanggan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pembelian</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> hello@tamiaishop.com</li>
+                        <li><i class="fas fa-phone"></i> +62 812 3456 7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <h3>Pilih Metode Pembayaran</h3>
+            <div class="payment-options">
+                <div class="payment-option selected" onclick="selectPayment(this, 'Transfer Bank')">
+                    <i class="fas fa-university"></i>
+                    <span>Transfer Bank (BCA/Mandiri)</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment(this, 'E-Wallet')">
+                    <i class="fas fa-wallet"></i>
+                    <span>E-Wallet (GoPay/OVO)</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment(this, 'Kartu Kredit')">
+                    <i class="far fa-credit-card"></i>
+                    <span>Kartu Kredit</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment(this, 'COD')">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Bayar di Tempat (COD)</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="total-pay">Total: <span id="modal-total">Rp 0</span></div>
+                <button class="pay-btn" onclick="processPayment()">Bayar Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Render Cart
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const cartList = document.getElementById('cart-list');
+            const cartContent = document.getElementById('cart-content');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('cart-total-count').textContent = `(${totalItems} item)`;
+
+            if (cart.length === 0) {
+                cartContent.style.display = 'none';
+                emptyMsg.style.display = 'block';
+                return;
+            }
+
+            cartContent.style.display = 'grid';
+            emptyMsg.style.display = 'none';
+
+            let html = `
+                <div class="cart-header">
+                    <span>Produk</span>
+                    <span>Harga & Jumlah</span>
+                </div>
+            `;
+
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                const product = DataStore.getProductById(item.productId);
+                if (!product) return;
+
+                const totalItemPrice = product.price * item.quantity;
+                subtotal += totalItemPrice;
+
+                html += `
+                    <div class="cart-item">
+                        <div class="item-img">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name"><a href="product-detail.html?id=${product.id}">${product.name}</a></div>
+                            <div class="item-meta">Kategori: ${product.category}</div>
+                            <div class="item-actions">
+                                <span class="action-link" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i> Hapus</span>
+                            </div>
+                        </div>
+                        <div class="item-price-col">
+                            <div class="item-price">Rp ${totalItemPrice.toLocaleString('id-ID')}</div>
+                            <div class="qty-control">
+                                <button onclick="updateQty(${index}, -1)">-</button>
+                                <input type="text" value="${item.quantity}" readonly>
+                                <button onclick="updateQty(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartList.innerHTML = html;
+            document.getElementById('subtotal').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+            document.getElementById('total').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+        }
+
+        function updateQty(index, change) {
+            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            if (cart[index]) {
+                cart[index].quantity += change;
+                if (cart[index].quantity < 1) cart[index].quantity = 1;
+                localStorage.setItem('ts_cart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        function removeFromCart(index) {
+            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('ts_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        let selectedPaymentMethod = 'Transfer Bank';
+
+        function checkout() {
+            const user = Auth.getUser();
+            if (!user) {
+                if(confirm('Silakan login terlebih dahulu untuk melanjutkan pembayaran. Ke halaman login?')) {
+                    window.location.href = 'login.html';
+                }
+                return;
+            }
+
+            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            if (cart.length === 0) {
+                alert('Keranjang belanja Anda kosong.');
+                return;
+            }
+            
+            // Redirect to Checkout Page
+            window.location.href = 'checkout.html';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').style.display = 'none';
+        }
+
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedPaymentMethod = method;
+        }
+
+        function processPayment() {
+            const btn = document.querySelector('.pay-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Memproses Pembayaran...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const user = Auth.getUser();
+                const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+                
+                // Calculate total & Prepare items
+                let total = 0;
+                const items = [];
+                cart.forEach(item => {
+                    const product = DataStore.getProductById(item.productId);
+                    if (product) {
+                        total += product.price * item.quantity;
+                        items.push({
+                            productId: product.id,
+                            name: product.name,
+                            price: product.price,
+                            quantity: item.quantity,
+                            image: product.image
+                        });
+                    }
+                });
+
+                // Create Order Object
+                const order = {
+                    userId: user.id,
+                    items: items,
+                    total: total,
+                    status: 'Dikemas',
+                    paymentMethod: selectedPaymentMethod,
+                    shippingAddress: 'Alamat Default (Jakarta, Indonesia)' 
+                };
+
+                // Save to DataStore
+                DataStore.saveOrder(order);
+
+                // Clear Cart
+                localStorage.removeItem('ts_cart');
+                
+                // Close Modal
+                closePaymentModal();
+
+                // Success Message & Redirect
+                alert('Pembayaran Berhasil via ' + selectedPaymentMethod + '! Terima kasih telah berbelanja di Tamiai Shop.');
+                window.location.href = 'profile.html';
+            }, 2000);
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('payment-modal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Initialize
+        renderCart();
+    </script>
+</body>
+</html>

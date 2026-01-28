@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk - Tamiai Shop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <meta name="description" content="Jelajahi katalog lengkap sayuran segar Tamiai Shop: sayuran daun, umbi-umbian, buah sayur, bumbu dapur, dan paket hemat.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/category.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+            window.__SUPABASE = window.__SUPABASE || {
+                url: 'https://xdombvazcmqhenfyplsl.supabase.co',
+                key: 'sb_publishable_ukL512CDq5I03gzyZf10vg_dXNb0D7N'
+            };
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Kirim ke: <strong>Indonesia</strong></span>
+            <span>Bantuan</span>
+            <span><a href="about.html">Tentang Kami</a></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
+                    <button class="ripple"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;"><i class="fas fa-sun"></i></div>
+                    <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
+                    <div class="icon-item"><i class="far fa-heart"></i></div>
+                    <a href="cart.html" class="icon-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li onclick="window.location.href='category.html'" style="color: var(--primary-color);">Produk Baru</li>
+                    <li onclick="window.location.href='category.html?category=Sayuran Daun'">Sayuran Daun</li>
+                    <li onclick="window.location.href='category.html?category=Umbi-umbian'">Umbi-umbian</li>
+                    <li onclick="window.location.href='category.html?category=Buah Sayur'">Buah Sayur</li>
+                    <li onclick="window.location.href='category.html?category=Bumbu Dapur'">Bumbu Dapur</li>
+                    <li onclick="window.location.href='blog.html'">Blog & Resep</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Beranda</a> > <span>Semua Produk</span>
+        </div>
+
+        <div class="category-layout">
+            <!-- Sidebar Filters -->
+            <aside class="category-sidebar fade-in-up">
+                <div class="filter-group">
+                    <div class="filter-title">Kategori <i class="fas fa-chevron-up"></i></div>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" checked onclick="window.location.href='category.html'"> Semua Sayuran</li>
+                        <li><input type="checkbox" onclick="window.location.href='category.html?category=Sayuran Daun'"> Sayuran Daun</li>
+                        <li><input type="checkbox" onclick="window.location.href='category.html?category=Umbi-umbian'"> Umbi-umbian</li>
+                        <li><input type="checkbox" onclick="window.location.href='category.html?category=Buah Sayur'"> Buah Sayur</li>
+                        <li><input type="checkbox" onclick="window.location.href='category.html?category=Bumbu Dapur'"> Bumbu Dapur</li>
+                        <li><input type="checkbox" onclick="window.location.href='category.html?category=Paket Hemat'"> Paket Hemat</li>
+                        <li><input type="checkbox" onclick="window.location.href='category.html?category=Organik'"> Organik</li>
+                    </ul>
+                </div>
+                <div class="filter-group">
+                    <div class="filter-title">Harga <i class="fas fa-chevron-up"></i></div>
+                    <ul class="filter-list">
+                        <li><input type="checkbox"> Di bawah Rp 10rb</li>
+                        <li><input type="checkbox"> Rp 10rb - Rp 25rb</li>
+                        <li><input type="checkbox"> Rp 25rb - Rp 50rb</li>
+                        <li><input type="checkbox"> Di atas Rp 50rb</li>
+                    </ul>
+                </div>
+                <div class="filter-group">
+                    <div class="filter-title">Kondisi <i class="fas fa-chevron-up"></i></div>
+                    <ul class="filter-list">
+                        <li><input type="checkbox"> Organik</li>
+                        <li><input type="checkbox"> Hidroponik</li>
+                        <li><input type="checkbox"> Konvensional</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main>
+                <div class="category-header fade-in-up">
+                    <h2>Katalog Sayuran Segar</h2>
+                    <div class="sort-options">
+                        <select onchange="sortProducts(this.value)">
+                            <option value="default">Urutkan: Rekomendasi</option>
+                            <option value="price-low">Harga: Rendah ke Tinggi</option>
+                            <option value="price-high">Harga: Tinggi ke Rendah</option>
+                            <option value="name-asc">Nama: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid fade-in-up" id="product-list">
+                    <!-- Products will be loaded via JS -->
+                </div>
+
+                <div class="pagination fade-in-up">
+                    <div class="page-btn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="page-btn active">1</div>
+                    <div class="page-btn">2</div>
+                    <div class="page-btn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Tentang Kami</h4>
+                    <ul>
+                        <li><a href="about.html">Kisah Tamiai Shop</a></li>
+                        <li><a href="blog.html">Blog & Artikel</a></li>
+                        <li>Karir</li>
+                        <li>Hubungi Kami</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Layanan Pelanggan</h4>
+                    <ul>
+                        <li>Info Pengiriman</li>
+                        <li>Kebijakan Pengembalian</li>
+                        <li>Cara Pemesanan</li>
+                        <li>FAQ</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Syarat & Ketentuan</a></li>
+                        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Langganan Berita</h4>
+                    <p style="margin-bottom: 10px; color: #bbb; font-size: 14px;">Dapatkan info promo dan tips sehat.</p>
+                    <div class="subscribe">
+                        <input type="email" placeholder="Email Anda">
+                        <button class="ripple">Daftar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Tamiai Shop. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize
+        let productsCache = [];
+        window.addEventListener('load', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryParam = urlParams.get('category');
+            let products = [];
+            if (window.fetchProducts) {
+                products = await window.fetchProducts(categoryParam);
+            } else {
+                products = DataStore.getProducts();
+                if (categoryParam) products = products.filter(p => p.category === categoryParam);
+            }
+            productsCache = products;
+            if (categoryParam) {
+                document.querySelector('.category-header h2').textContent = `Katalog ${categoryParam}`;
+                document.querySelectorAll('.filter-list input[type="checkbox"]').forEach(cb => {
+                    const label = cb.parentElement.textContent.trim();
+                    if (label === categoryParam) {
+                        cb.checked = true;
+                        if (label !== 'Semua Sayuran') {
+                            document.querySelector('.filter-list input[type="checkbox"]').checked = false;
+                        }
+                    } else {
+                        cb.checked = false;
+                    }
+                });
+            } else {
+                document.querySelector('.category-header h2').textContent = 'Katalog Semua Produk';
+            }
+
+            renderProducts(products);
+            updateCartCount();
+            
+            // Animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+            const badge = document.getElementById('cart-count');
+            if (badge) badge.textContent = count;
+        }
+
+        function renderProducts(products) {
+            const container = document.getElementById('product-list');
+            container.innerHTML = '';
+
+            products.forEach(product => {
+                const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                const html = `
+                    <div class="product-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                        <div class="product-img">
+                            ${discount > 0 ? `<span class="discount-badge">-${discount}%</span>` : ''}
+                            <img src="${product.image}" alt="${product.name}" loading="lazy">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="far fa-heart"></i></button>
+                                <button class="action-btn" onclick="addToCart('${product.id}', event)"><i class="fas fa-shopping-bag"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="price">Rp ${product.price.toLocaleString('id-ID')} ${product.oldPrice ? `<span class="old-price">Rp ${product.oldPrice.toLocaleString('id-ID')}</span>` : ''}</div>
+                            <div class="product-name">${product.name}</div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        function sortProducts(criteria) {
+            let products = productsCache.length ? [...productsCache] : [...DataStore.getProducts()];
+            if (criteria === 'price-low') {
+                products.sort((a, b) => a.price - b.price);
+            } else if (criteria === 'price-high') {
+                products.sort((a, b) => b.price - a.price);
+            } else if (criteria === 'name-asc') {
+                products.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            renderProducts(products);
+        }
+
+        // Add to cart helper (prevents navigation to detail page)
+        function addToCart(id, event) {
+            event.stopPropagation();
+            let cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const existing = cart.find(item => item.productId === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ productId: id, quantity: 1 });
+            }
+            localStorage.setItem('ts_cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Produk ditambahkan ke keranjang!');
+        }
+    </script>
+</body>
+</html>
