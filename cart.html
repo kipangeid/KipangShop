@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keranjang Belanja - Tamiai Shop</title>
+    <title>Keranjang Belanja - Kipang Shop</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-    <meta name="description" content="Keranjang belanja Anda di Tamiai Shop. Periksa kembali pesanan sayuran segar Anda sebelum checkout.">
+    <meta name="description" content="Keranjang belanja Anda di Kipang Shop. Periksa kembali pesanan sayuran segar Anda sebelum checkout.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/checkout.css">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('ks_theme');
             if (savedTheme) {
                 document.documentElement.setAttribute('data-theme', savedTheme);
             }
@@ -36,7 +36,7 @@
     <header id="main-header">
         <div class="container">
             <div class="header-main">
-                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
                 
                 <div class="search-bar">
                     <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
@@ -44,7 +44,7 @@
                 </div>
 
                 <div class="header-icons">
-                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;"><i class="fas fa-sun"></i></div>
+                    <button class="icon-item" id="theme-toggle" style="cursor: pointer;" onclick="console.log('click'); toggleTheme()"><i class="fas fa-sun"></i></button>
                     <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
                     <div class="icon-item"><i class="far fa-heart"></i></div>
                     <a href="cart.html" class="icon-item">
@@ -121,7 +121,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4>Tentang Tamiai Shop</h4>
+                    <h4>Tentang Kipang Shop</h4>
                     <ul class="footer-links">
                         <li><a href="about.html">Tentang Kami</a></li>
                         <li><a href="privacy.html">Kebijakan Privasi</a></li>
@@ -139,14 +139,14 @@
                 <div class="footer-col">
                     <h4>Hubungi Kami</h4>
                     <ul class="footer-links">
-                        <li><i class="fas fa-envelope"></i> hello@tamiaishop.com</li>
+                        <li><i class="fas fa-envelope"></i> hello@kipangshop.com</li>
                         <li><i class="fas fa-phone"></i> +62 812 3456 7890</li>
                         <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+                <p>&copy; 2026 Kipang Shop. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -186,7 +186,7 @@
     <script>
         // Render Cart
         function renderCart() {
-            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             const cartList = document.getElementById('cart-list');
             const cartContent = document.getElementById('cart-content');
             const emptyMsg = document.getElementById('empty-cart-msg');
@@ -250,19 +250,19 @@
         }
 
         function updateQty(index, change) {
-            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             if (cart[index]) {
                 cart[index].quantity += change;
                 if (cart[index].quantity < 1) cart[index].quantity = 1;
-                localStorage.setItem('ts_cart', JSON.stringify(cart));
+                localStorage.setItem('ks_cart', JSON.stringify(cart));
                 renderCart();
             }
         }
 
         function removeFromCart(index) {
-            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             cart.splice(index, 1);
-            localStorage.setItem('ts_cart', JSON.stringify(cart));
+            localStorage.setItem('ks_cart', JSON.stringify(cart));
             renderCart();
         }
 
@@ -277,7 +277,7 @@
                 return;
             }
 
-            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             if (cart.length === 0) {
                 alert('Keranjang belanja Anda kosong.');
                 return;
@@ -305,7 +305,7 @@
 
             setTimeout(() => {
                 const user = Auth.getUser();
-                const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+                const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
                 
                 // Calculate total & Prepare items
                 let total = 0;
@@ -338,13 +338,13 @@
                 DataStore.saveOrder(order);
 
                 // Clear Cart
-                localStorage.removeItem('ts_cart');
+                localStorage.removeItem('ks_cart');
                 
                 // Close Modal
                 closePaymentModal();
 
                 // Success Message & Redirect
-                alert('Pembayaran Berhasil via ' + selectedPaymentMethod + '! Terima kasih telah berbelanja di Tamiai Shop.');
+                alert('Pembayaran Berhasil via ' + selectedPaymentMethod + '! Terima kasih telah berbelanja di Kipang Shop.');
                 window.location.href = 'profile.html';
             }, 2000);
         }

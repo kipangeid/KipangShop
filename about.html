@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tentang Kami - Tamiai Shop</title>
+    <title>Tentang Kami - Kipang Shop</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/about.css">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('ks_theme');
             if (savedTheme) {
                 document.documentElement.setAttribute('data-theme', savedTheme);
             }
@@ -32,7 +32,7 @@
     <header id="main-header">
         <div class="container">
             <div class="header-main">
-                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
                 
                 <div class="search-bar">
                     <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
@@ -40,7 +40,7 @@
                 </div>
 
                 <div class="header-icons">
-                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;"><i class="fas fa-sun"></i></div>
+                    <button class="icon-item" id="theme-toggle" style="cursor: pointer; background: none; border: none; color: inherit; font-size: 1.2rem;" onclick="console.log('click'); toggleTheme()"><i class="fas fa-sun"></i></button>
                     <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
                     <div class="icon-item"><i class="far fa-heart"></i></div>
                     <a href="cart.html" class="icon-item">
@@ -65,8 +65,8 @@
 
     <div class="container">
         <div class="about-content" style="padding: 40px 0;">
-            <h1>Tentang Tamiai Shop</h1>
-            <p>Tamiai Shop adalah platform e-commerce yang menghubungkan petani lokal di daerah Tamiai, Jambi, dengan konsumen yang mencari sayuran segar berkualitas tinggi. Kami berkomitmen untuk mendukung pertanian berkelanjutan dan menyediakan produk terbaik untuk keluarga Anda.</p>
+            <h1>Tentang Kipang Shop</h1>
+            <p>Kipang Shop adalah platform e-commerce yang menghubungkan petani lokal di daerah Tamiai, Jambi, dengan konsumen yang mencari sayuran segar berkualitas tinggi. Kami berkomitmen untuk mendukung pertanian berkelanjutan dan menyediakan produk terbaik untuk keluarga Anda.</p>
             <p>Misi kami adalah memudahkan akses terhadap pangan sehat sambil meningkatkan kesejahteraan petani lokal.</p>
         </div>
     </div>
@@ -76,7 +76,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-section">
-                    <h3>TamiaiShop</h3>
+                    <h3>KipangShop</h3>
                     <p>Menyediakan sayuran segar langsung dari petani lokal dengan kualitas terbaik untuk keluarga Anda.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -107,12 +107,12 @@
                     <ul>
                         <li><i class="fas fa-map-marker-alt"></i> Jl. Raya Tamiai, Jambi</li>
                         <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
-                        <li><i class="fas fa-envelope"></i> hello@tamiaishop.com</li>
+                        <li><i class="fas fa-envelope"></i> hello@kipangshop.com</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+                <p>&copy; 2026 Kipang Shop. All rights reserved.</p>
             </div>
         </div>
     </footer>

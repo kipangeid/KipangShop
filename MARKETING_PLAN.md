@@ -1,6 +1,6 @@
-# Strategi Pemasaran Digital Tamiai Shop
+# Strategi Pemasaran Digital Kipang Shop
 
-Dokumen ini merinci rencana strategis untuk mempromosikan Tamiai Shop sebagai toko sayuran segar online pilihan utama.
+Dokumen ini merinci rencana strategis untuk mempromosikan Kipang Shop sebagai toko sayuran segar online pilihan utama.
 
 ## 1. Analisis Target Pasar
 - **Demografi:** Ibu rumah tangga (25-50 tahun), pekerja profesional muda yang sibuk, dan penggemar gaya hidup sehat.
@@ -17,7 +17,7 @@ Dokumen ini merinci rencana strategis untuk mempromosikan Tamiai Shop sebagai to
 ### A. Media Sosial (Instagram & TikTok)
 - **Konten Visual:** Foto estetis sayuran segar, video "Behind the Scene" proses panen, dan video resep masak cepat (Reels/TikTok).
 - **Influencer Marketing:** Kerja sama dengan *micro-influencers* (food bloggers, healthy lifestyle mom) untuk review produk (unboxing sayuran).
-- **User Generated Content (UGC):** Ajak pelanggan memposting masakan mereka dengan bahan dari Tamiai Shop dengan hashtag #DapurTamiai.
+- **User Generated Content (UGC):** Ajak pelanggan memposting masakan mereka dengan bahan dari Kipang Shop dengan hashtag #DapurKipang.
 
 ### B. Content Marketing (Blog & SEO)
 - **Artikel Edukasi:** "Cara Menyimpan Bayam Agar Awet Seminggu", "Manfaat Jus Wortel untuk Mata".
@@ -30,7 +30,7 @@ Dokumen ini merinci rencana strategis untuk mempromosikan Tamiai Shop sebagai to
 - **Loyalty Program:** Diskon khusus untuk pelanggan yang sudah belanja lebih dari 3x.
 
 ### D. Google Ads & Local SEO
-- **Google My Business:** Pastikan Tamiai Shop muncul di Google Maps.
+- **Google My Business:** Pastikan Kipang Shop muncul di Google Maps.
 - **Google Shopping Ads:** Iklan visual produk saat orang mencari nama sayuran tertentu.
 
 ## 4. Rencana Peluncuran (Launch Plan)

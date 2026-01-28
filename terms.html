@@ -1,9 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syarat & Ketentuan - Kipang Shop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/about.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('ks_theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Kirim ke: <strong>Indonesia</strong></span>
+            <span>Bantuan</span>
+            <span><a href="about.html">Tentang Kami</a></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
+                    <button class="ripple"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <button class="icon-item" id="theme-toggle" style="cursor: pointer; background: none; border: none; color: inherit; font-size: 1.2rem;" onclick="console.log('click'); toggleTheme()"><i class="fas fa-sun"></i></button>
+                    <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
+                    <div class="icon-item"><i class="far fa-heart"></i></div>
+                    <a href="cart.html" class="icon-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li onclick="window.location.href='category.html'" style="color: var(--primary-color);">Produk Baru</li>
+                    <li onclick="window.location.href='category.html?category=Sayuran Daun'">Sayuran Daun</li>
+                    <li onclick="window.location.href='category.html?category=Umbi-umbian'">Umbi-umbian</li>
+                    <li onclick="window.location.href='category.html?category=Buah Sayur'">Buah Sayur</li>
+                    <li onclick="window.location.href='category.html?category=Bumbu Dapur'">Bumbu Dapur</li>
+                    <li onclick="window.location.href='blog.html'">Blog & Resep</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="about-content" style="padding: 40px 0;">
+            <h1>Syarat & Ketentuan</h1>
+            <p>Selamat datang di Kipang Shop. Dengan menggunakan situs web kami, Anda setuju untuk mematuhi syarat dan ketentuan berikut:</p>
+            <h2>1. Penggunaan Situs</h2>
+            <p>Anda setuju untuk menggunakan situs ini hanya untuk tujuan yang sah dan tidak melanggar hukum.</p>
+            <h2>2. Produk dan Harga</h2>
+            <p>Kami berusaha untuk menampilkan produk dan harga seakurat mungkin. Namun, kesalahan dapat terjadi.</p>
+            <h2>3. Pengiriman</h2>
+            <p>Pengiriman dilakukan dari Tamiai, Jambi. Waktu pengiriman dapat bervariasi tergantung lokasi.</p>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-section">
-                    <h3>TamiaiShop</h3>
+                    <h3>KipangShop</h3>
                     <p>Menyediakan sayuran segar langsung dari petani lokal dengan kualitas terbaik untuk keluarga Anda.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -34,24 +112,18 @@
                     <ul>
                         <li><i class="fas fa-map-marker-alt"></i> Jl. Raya Tamiai, Jambi</li>
                         <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
-                        <li><i class="fas fa-envelope"></i> hello@tamiaishop.com</li>
+                        <li><i class="fas fa-envelope"></i> hello@kipangshop.com</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+                <p>&copy; 2026 Kipang Shop. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <script>
-        (function() {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme) {
-                document.documentElement.setAttribute('data-theme', savedTheme);
-            }
-        })();
-    </script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

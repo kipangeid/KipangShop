@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - Tamiai Shop</title>
+    <title>Checkout - Kipang Shop</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/checkout.css">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('ks_theme');
             if (savedTheme) {
                 document.documentElement.setAttribute('data-theme', savedTheme);
             }
@@ -35,8 +35,11 @@
     <header id="main-header">
         <div class="container">
             <div class="header-main">
-                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
                 <div class="header-icons">
+                    <button class="icon-item" id="theme-toggle" style="cursor: pointer; margin-right: 15px;" onclick="console.log('click'); toggleTheme()">
+                        <i class="fas fa-sun"></i>
+                    </button>
                     <a href="cart.html" style="color: var(--text-color); text-decoration: none; font-weight: 500;">
                         <i class="fas fa-chevron-left"></i> Kembali ke Keranjang
                     </a>
@@ -127,7 +130,7 @@
 
                     <button class="checkout-btn ripple" onclick="placeOrder()">Buat Pesanan</button>
                     <p style="font-size: 12px; color: #888; text-align: center; margin-top: 15px;">
-                        Dengan membuat pesanan, Anda menyetujui Syarat & Ketentuan Tamiai Shop.
+                        Dengan membuat pesanan, Anda menyetujui Syarat & Ketentuan Kipang Shop.
                     </p>
                 </div>
             </div>
@@ -138,7 +141,7 @@
     <footer style="margin-top: 50px;">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+                <p>&copy; 2026 Kipang Shop. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -167,7 +170,7 @@
         });
 
         function loadCartSummary() {
-            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             const container = document.getElementById('order-items-list');
             
             if (cart.length === 0) {
@@ -228,7 +231,7 @@
 
             setTimeout(() => {
                 const user = Auth.getUser();
-                const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+                const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
                 const items = [];
 
                 cart.forEach(item => {
@@ -258,7 +261,7 @@
                 };
 
                 DataStore.saveOrder(order);
-                localStorage.removeItem('ts_cart');
+                localStorage.removeItem('ks_cart');
 
                 alert('Pesanan berhasil dibuat!');
                 window.location.href = 'profile.html#orders';

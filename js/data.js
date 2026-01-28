@@ -4,11 +4,11 @@
  */
 
 const DB_KEYS = {
-    USERS: 'ts_users_v2', // Changed key to force re-seeding
-    PRODUCTS: 'ts_products_veg_v2', // Changed key to force re-seeding
-    BLOGS: 'ts_blogs_v2', // Changed key to force re-seeding
-    ORDERS: 'ts_orders_v2', // Changed key to force re-seeding
-    SETTINGS: 'ts_settings'
+    USERS: 'ks_users_v2', // Changed key to force re-seeding
+    PRODUCTS: 'ks_products_veg_v2', // Changed key to force re-seeding
+    BLOGS: 'ks_blogs_v2', // Changed key to force re-seeding
+    ORDERS: 'ks_orders_v2', // Changed key to force re-seeding
+    SETTINGS: 'ks_settings'
 };
 
 // Initial Data Seeding
@@ -42,7 +42,7 @@ function initDB() {
             {
                 id: 'u1',
                 name: 'Administrator',
-                email: 'admin@tamiaishop.com',
+                email: 'admin@kipangshop.com',
                 password: 'admin', // In real app, hash this!
                 role: 'admin',
                 joinedAt: new Date().toISOString()
@@ -50,7 +50,7 @@ function initDB() {
             {
                 id: 'u2',
                 name: 'John Doe',
-                email: 'user@tamiaishop.com',
+                email: 'user@kipangshop.com',
                 password: 'user',
                 role: 'user',
                 joinedAt: new Date().toISOString()

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamiai Shop - Sayuran Segar & Sehat</title>
+    <title>Kipang Shop - Sayuran Segar & Sehat</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-    <meta name="description" content="Tamiai Shop adalah toko sayuran online dengan pengiriman segar langsung dari petani ke rumah Anda. Belanja sayuran daun, umbi, buah sayur, dan bumbu dapur dengan mudah.">
-    <meta name="keywords" content="sayuran segar, belanja sayur online, Tamiai Shop, bumbu dapur, buah sayur">
-    <meta property="og:title" content="Tamiai Shop - Sayuran Segar & Sehat">
+    <meta name="description" content="Kipang Shop adalah toko sayuran online dengan pengiriman segar langsung dari petani ke rumah Anda. Belanja sayuran daun, umbi, buah sayur, dan bumbu dapur dengan mudah.">
+    <meta name="keywords" content="sayuran segar, belanja sayur online, Kipang Shop, bumbu dapur, buah sayur">
+    <meta property="og:title" content="Kipang Shop - Sayuran Segar & Sehat">
     <meta property="og:description" content="Belanja sayuran segar langsung dari petani dengan pengiriman cepat dan kualitas terjamin.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://tamiaishop.com/">
+    <meta property="og:url" content="https://kipangshop.com/">
     <meta property="og:image" content="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="css/home.css">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('ks_theme');
             if (savedTheme) {
                 document.documentElement.setAttribute('data-theme', savedTheme);
             }
@@ -52,7 +52,7 @@
     <header id="main-header">
         <div class="container">
             <div class="header-main">
-                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
                 
                 <div class="search-bar">
                     <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
@@ -60,7 +60,7 @@
                 </div>
 
                 <div class="header-icons">
-                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;" onclick="toggleTheme()"><i class="fas fa-sun"></i></div>
+                    <button class="icon-item" id="theme-toggle" style="cursor: pointer;" onclick="console.log('click'); toggleTheme()"><i class="fas fa-sun"></i></button>
                     <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
                     <div class="icon-item"><i class="far fa-heart"></i></div>
                     <a href="cart.html" class="icon-item">
@@ -157,7 +157,7 @@
                 <div class="footer-col fade-in-up">
                     <h4>Tentang Kami</h4>
                     <ul>
-                        <li><a href="about.html">Kisah Tamiai Shop</a></li>
+                        <li><a href="about.html">Kisah Kipang Shop</a></li>
                         <li><a href="blog.html">Blog & Artikel</a></li>
                         <li>Karir</li>
                         <li>Hubungi Kami</li>
@@ -189,7 +189,7 @@
                 </div>
             </div>
             <div class="copyright">
-                &copy; 2026 Tamiai Shop. Hak Cipta Dilindungi.
+                &copy; 2026 Kipang Shop. Hak Cipta Dilindungi.
             </div>
         </div>
     </footer>
@@ -204,7 +204,7 @@
                 const currentTheme = document.documentElement.getAttribute('data-theme');
                 const newTheme = currentTheme === 'light' ? 'dark' : 'light';
                 document.documentElement.setAttribute('data-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
+                localStorage.setItem('ks_theme', newTheme);
                 const btn = document.getElementById('theme-toggle');
                 if (btn) {
                     btn.innerHTML = newTheme === 'light' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
@@ -252,14 +252,14 @@
         function addToCart(productId, event) {
             event.stopPropagation();
             // Implement simple cart add logic here or redirect
-            let cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            let cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             const existing = cart.find(item => item.productId === productId);
             if (existing) {
                 existing.quantity++;
             } else {
                 cart.push({ productId: productId, quantity: 1 });
             }
-            localStorage.setItem('ts_cart', JSON.stringify(cart));
+            localStorage.setItem('ks_cart', JSON.stringify(cart));
             updateCartCount(); // From main.js
             alert('Produk ditambahkan ke keranjang!');
         }

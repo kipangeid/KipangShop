@@ -4,8 +4,8 @@
  * Depends on DataStore from data.js
  */
 
-const SESSION_KEY = 'ts_session';
-const THEME_KEY = 'ts_theme';
+const SESSION_KEY = 'ks_session';
+const THEME_KEY = 'ks_theme';
 
 const Auth = {
     SESSION_KEY: SESSION_KEY,

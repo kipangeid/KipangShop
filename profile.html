@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Saya - Tamiai Shop</title>
+    <title>Profil Saya - Kipang Shop</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-    <meta name="description" content="Kelola profil, alamat pengiriman, dan pantau status pesanan sayuran segar Anda di Tamiai Shop.">
+    <meta name="description" content="Kelola profil, alamat pengiriman, dan pantau status pesanan sayuran segar Anda di Kipang Shop.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/profile.css">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('ks_theme');
             if (savedTheme) {
                 document.documentElement.setAttribute('data-theme', savedTheme);
             }
@@ -36,7 +36,7 @@
     <header id="main-header">
         <div class="container">
             <div class="header-main">
-                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
                 
                 <div class="search-bar">
                     <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
@@ -44,7 +44,7 @@
                 </div>
 
                 <div class="header-icons">
-                    <div class="icon-item" id="theme-toggle" style="cursor: pointer;"><i class="fas fa-sun"></i></div>
+                    <button class="icon-item" id="theme-toggle" style="cursor: pointer;" onclick="console.log('click'); toggleTheme()"><i class="fas fa-sun"></i></button>
                     <a href="cart.html" class="icon-item"><i class="fas fa-shopping-bag"></i></a>
                     <div class="icon-item" onclick="Auth.logout()" title="Keluar"><i class="fas fa-sign-out-alt"></i></div>
                 </div>
@@ -114,27 +114,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>#ORD-8291</td>
-                                    <td>25 Jan 2026</td>
-                                    <td>Rp 45.000</td>
-                                    <td><span class="status processing">Diproses</span></td>
-                                    <td><a href="#" style="color: var(--primary-color);">Lihat</a></td>
-                                </tr>
-                                <tr>
-                                    <td>#ORD-7721</td>
-                                    <td>20 Jan 2026</td>
-                                    <td>Rp 120.000</td>
-                                    <td><span class="status shipped">Dikirim</span></td>
-                                    <td><a href="#" style="color: var(--primary-color);">Lihat</a></td>
-                                </tr>
-                                <tr>
-                                    <td>#ORD-6652</td>
-                                    <td>15 Jan 2026</td>
-                                    <td>Rp 85.000</td>
-                                    <td><span class="status delivered">Selesai</span></td>
-                                    <td><a href="#" style="color: var(--primary-color);">Lihat</a></td>
-                                </tr>
+                                <!-- JS Rendered -->
                             </tbody>
                         </table>
                     </div>
@@ -148,7 +128,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4>Tentang Tamiai Shop</h4>
+                    <h4>Tentang Kipang Shop</h4>
                     <ul class="footer-links">
                         <li><a href="about.html">Tentang Kami</a></li>
                         <li><a href="privacy.html">Kebijakan Privasi</a></li>
@@ -166,14 +146,14 @@
                 <div class="footer-col">
                     <h4>Hubungi Kami</h4>
                     <ul class="footer-links">
-                        <li><i class="fas fa-envelope"></i> hello@tamiaishop.com</li>
+                        <li><i class="fas fa-envelope"></i> hello@kipangshop.com</li>
                         <li><i class="fas fa-phone"></i> +62 812 3456 7890</li>
                         <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Tamiai Shop. All rights reserved.</p>
+                <p>&copy; 2026 Kipang Shop. All rights reserved.</p>
             </div>
         </div>
     </footer>

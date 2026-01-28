@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Produk - Tamiai Shop</title>
+    <title>Detail Produk - Kipang Shop</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-    <meta name="description" content="Lihat detail produk sayuran segar Tamiai Shop: harga, deskripsi, dan informasi pengiriman.">
+    <meta name="description" content="Lihat detail produk sayuran segar Kipang Shop: harga, deskripsi, dan informasi pengiriman.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/product-detail.css">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('ks_theme');
             if (savedTheme) {
                 document.documentElement.setAttribute('data-theme', savedTheme);
             }
@@ -34,7 +34,7 @@
     <header id="main-header">
         <div class="container">
             <div class="header-main">
-                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
                 
                 <div class="search-bar">
                     <input type="text" placeholder="Cari sayuran, buah, atau bumbu...">
@@ -42,6 +42,7 @@
                 </div>
 
                 <div class="header-icons">
+                    <button class="icon-item" id="theme-toggle" style="cursor: pointer;" onclick="console.log('click'); toggleTheme()"><i class="fas fa-sun"></i></button>
                     <a href="login.html" class="icon-item"><i class="far fa-user"></i></a>
                     <div class="icon-item"><i class="far fa-heart"></i></div>
                     <a href="cart.html" class="icon-item">
@@ -131,7 +132,7 @@
                 <div class="tab-btn" onclick="openTab('delivery', this)">Pengiriman</div>
             </div>
             <div id="desc" class="tab-content active">
-                <p>Produk sayuran segar berkualitas tinggi yang dipetik langsung dari petani lokal mitra Tamiai Shop. Kami menjamin kesegaran dan kualitas terbaik untuk setiap produk yang kami kirimkan.</p>
+                <p>Produk sayuran segar berkualitas tinggi yang dipetik langsung dari petani lokal mitra Kipang Shop. Kami menjamin kesegaran dan kualitas terbaik untuk setiap produk yang kami kirimkan.</p>
                 <br>
                 <p>Cocok untuk berbagai masakan rumahan, salad, atau jus kesehatan.</p>
             </div>
@@ -151,7 +152,7 @@
                 <div class="footer-col">
                     <h4>Tentang Kami</h4>
                     <ul>
-                        <li><a href="about.html">Kisah Tamiai Shop</a></li>
+                        <li><a href="about.html">Kisah Kipang Shop</a></li>
                         <li><a href="blog.html">Blog & Artikel</a></li>
                         <li>Karir</li>
                         <li>Hubungi Kami</li>
@@ -183,7 +184,7 @@
                 </div>
             </div>
             <div class="copyright">
-                &copy; 2026 Tamiai Shop. Hak Cipta Dilindungi.
+                &copy; 2026 Kipang Shop. Hak Cipta Dilindungi.
             </div>
         </div>
     </footer>
@@ -240,7 +241,7 @@
         });
 
         function renderProductDetail(product) {
-            document.title = product.name + " - Tamiai Shop";
+            document.title = product.name + " - Kipang Shop";
             document.getElementById('bread-name').textContent = product.name;
             document.getElementById('prod-name').textContent = product.name;
             document.getElementById('prod-id').textContent = 'SKU: ' + product.id.toUpperCase();
@@ -264,7 +265,7 @@
         }
 
         function updateCartCount() {
-            const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             const count = cart.reduce((acc, item) => acc + item.quantity, 0);
             const badge = document.getElementById('cart-count');
             if (badge) badge.textContent = count;
@@ -298,7 +299,7 @@
             if (!currentProduct) return;
             
             const qty = parseInt(document.getElementById('qty-val').value);
-            let cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+            let cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
             const existing = cart.find(item => item.productId === currentProduct.id);
             if (existing) {
                 existing.quantity += qty;
@@ -306,7 +307,7 @@
                 cart.push({ productId: currentProduct.id, quantity: qty });
             }
             
-            localStorage.setItem('ts_cart', JSON.stringify(cart));
+            localStorage.setItem('ks_cart', JSON.stringify(cart));
             updateCartCount();
             alert(`Berhasil menambahkan ${qty} ${currentProduct.name} ke keranjang!`);
         }

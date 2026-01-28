@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login / Daftar - Tamiai Shop</title>
+    <title>Login / Daftar - Kipang Shop</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-    <meta name="description" content="Masuk atau daftar akun Tamiai Shop untuk memantau pesanan dan menyimpan alamat pengiriman.">
+    <meta name="description" content="Masuk atau daftar akun Kipang Shop untuk memantau pesanan dan menyimpan alamat pengiriman.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/auth.css">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('ks_theme');
             if (savedTheme) {
                 document.documentElement.setAttribute('data-theme', savedTheme);
             }
@@ -22,14 +22,16 @@
     </script>
 </head>
 <body>
-    <div id="theme-toggle" style="position: absolute; top: 20px; right: 20px; cursor: pointer; z-index: 1000; font-size: 20px;"><i class="fas fa-sun"></i></div>
+    <button id="theme-toggle" style="position: absolute; top: 20px; right: 20px; cursor: pointer; z-index: 1000; font-size: 20px; background: none; border: none; color: inherit;" onclick="console.log('click'); toggleTheme()">
+        <i class="fas fa-sun"></i>
+    </button>
 
     <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
 
     <div class="auth-container">
         <div class="auth-box">
             <div style="text-align: center; margin-bottom: 20px;">
-                <a href="index.html" class="logo">Tamiai<span>Shop</span></a>
+                <a href="index.html" class="logo">Kipang<span>Shop</span></a>
             </div>
 
             <div class="auth-tabs">
@@ -41,7 +43,7 @@
                 <form id="login-form">
                     <div class="form-group">
                         <label>Alamat Email</label>
-                        <input type="email" id="login-email" placeholder="Contoh: admin@tamiaishop.com" required>
+                        <input type="email" id="login-email" placeholder="Contoh: admin@kipangshop.com" required>
                     </div>
                     <div class="form-group">
                         <label>Kata Sandi</label>

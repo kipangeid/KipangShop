@@ -1,11 +1,11 @@
-# Panduan Administrator Tamiai Shop
+# Panduan Administrator Kipang Shop
 
-Selamat datang di panel administrasi Tamiai Shop. Dokumen ini berisi panduan penggunaan fitur-fitur administrasi untuk mengelola toko online sayuran segar Anda.
+Selamat datang di panel administrasi Kipang Shop. Dokumen ini berisi panduan penggunaan fitur-fitur administrasi untuk mengelola toko online sayuran segar Anda.
 
 ## 1. Akses Admin
 Untuk mengakses fitur admin, Anda harus login menggunakan akun dengan hak akses administrator.
 - **URL Login:** `login.html`
-- **Email Default:** `admin@tamiaishop.com`
+- **Email Default:** `admin@kipangshop.com`
 - **Password Default:** `admin`
 
 Setelah login, navigasikan ke halaman Profil dan klik tombol "Dashboard Admin" atau akses langsung melalui `admin.html`.

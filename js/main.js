@@ -1,5 +1,5 @@
 
-// Main JavaScript for Tamiai Shop
+// Main JavaScript for Kipang Shop
 
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // --- 1. Theme Management ---
 function initTheme() {
     const themeToggleBtn = document.getElementById('theme-toggle');
-    const currentTheme = localStorage.getItem('theme');
+    const currentTheme = localStorage.getItem('ks_theme');
     
     // Apply saved theme
     if (currentTheme) {
@@ -26,25 +26,29 @@ function initTheme() {
 
     // Event listener
     if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', toggleTheme);
+        // Remove old listener to prevent duplicates if any
+        themeToggleBtn.removeEventListener('click', toggleTheme);
+        // themeToggleBtn.addEventListener('click', toggleTheme); // Removed to prevent double-toggle with inline onclick
     }
 }
 
 function toggleTheme() {
+    console.log('Toggle Theme Clicked');
     const currentTheme = document.documentElement.getAttribute('data-theme');
     let newTheme = 'light';
     
-    // If current is light, switch to dark
-    if (currentTheme === 'light') {
-        newTheme = 'dark';
-    } 
-    // If current is dark (or null), switch to light
-    else {
+    // Check if we are currently in dark mode (default) or light mode
+    // Default is Dark (no attribute or attribute is 'dark')
+    const isDark = !currentTheme || currentTheme === 'dark';
+    
+    if (isDark) {
         newTheme = 'light';
+    } else {
+        newTheme = 'dark';
     }
     
     document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
+    localStorage.setItem('ks_theme', newTheme);
     updateThemeIcon(newTheme);
 }
 
@@ -119,7 +123,7 @@ function updateCartCount() {
     const badge = document.getElementById('cart-count');
     if (!badge) return;
 
-    const cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+    const cart = JSON.parse(localStorage.getItem('ks_cart') || '[]');
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     badge.textContent = count;
     

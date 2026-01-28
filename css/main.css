@@ -82,6 +82,7 @@ header.scrolled { box-shadow: var(--shadow); background: var(--surface-color); b
 .search-bar button { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--light-text); cursor: pointer; padding: 5px 10px; }
 
 .header-icons { display: flex; gap: 20px; align-items: center; }
+button.icon-item { background: none; border: none; padding: 0; color: inherit; font-family: inherit; }
 .icon-item { font-size: 20px; position: relative; cursor: pointer; transition: color 0.3s; }
 .icon-item:hover { color: var(--primary-color); }
 .badge { position: absolute; top: -8px; right: -8px; background: var(--primary-color); color: #000; font-size: 10px; padding: 2px 5px; border-radius: 50%; font-weight: bold; }
