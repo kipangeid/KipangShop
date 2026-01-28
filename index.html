@@ -196,7 +196,22 @@
 
     <script src="js/data.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/main.js?v=1.1"></script>
     <script>
+        // Fallback for Theme Toggle if main.js fails to load
+        if (typeof window.toggleTheme === 'undefined') {
+            window.toggleTheme = function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                const btn = document.getElementById('theme-toggle');
+                if (btn) {
+                    btn.innerHTML = newTheme === 'light' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+                }
+            };
+        }
+
         // --- 1. Loader Animation ---
         window.addEventListener('load', () => {
             document.body.classList.add('loaded');
